@@ -2,9 +2,9 @@
 
 ## Overview
 
-BugChaser is a novel bug-aware automated GUI testing approach that leverages Large Language Models (LLMs) and Retrieval-Augmented Generation (RAG) to generate exploration paths guided by bug reports from similar applications. This method aims to improve bug detection efficiency by dynamically adapting the testing process to target bug-prone paths rather than focusing solely on coverage.
+BugHunter is a novel bug-aware automated GUI testing approach that leverages Large Language Models (LLMs) and Retrieval-Augmented Generation (RAG) to generate exploration paths guided by bug reports from similar applications. This method aims to improve bug detection efficiency by dynamically adapting the testing process to target bug-prone paths rather than focusing solely on coverage.
 
-The following is the overview structure of BugChaser:
+The following is the overview structure of BugHunter:
 
 ![](./assets/overview.png)
 
@@ -30,15 +30,15 @@ The following is the overview structure of BugChaser:
 
 ## Implementation
 
-BugChaser is implemented as a fully automated GUI testing tool that utilizes GPT-4 Vision for text and visual information processing, UIAutomator for GUI view hierarchy extraction, and BCEmbedding for similarity search and matching. The system is built on VirtualBox, Python pyvbox, and Android Debug Bridge (ADB).
+BugHunter is implemented as a fully automated GUI testing tool that utilizes GPT-4 Vision for text and visual information processing, UIAutomator for GUI view hierarchy extraction, and BCEmbedding for similarity search and matching. The system is built on VirtualBox, Python pyvbox, and Android Debug Bridge (ADB).
 
 ## Experiments
 
 ### Research Questions
 
-- RQ1: Evaluate BugChaser's effectiveness in detecting bugs and achieving test coverage, comparing it with common and state-of-the-art baseline methods.
+- RQ1: Evaluate BugHunter's effectiveness in detecting bugs and achieving test coverage, comparing it with common and state-of-the-art baseline methods.
 - RQ2: Conduct an ablation study to assess the contribution of each submodule to coverage and bug detection performance.
-- RQ3: Evaluate BugChaser's practicality by automatically exploring apps on Google Play and detecting previously unseen bugs.
+- RQ3: Evaluate BugHunter's practicality by automatically exploring apps on Google Play and detecting previously unseen bugs.
 
 ### Dataset
 
@@ -53,7 +53,7 @@ Includes 16 common and state-of-the-art automated GUI testing techniques, catego
 
 #### Bug Detection Performance (RQ1)
 
-BugChaser detected 121 bugs across 71 applications, achieving a recall rate of 64%, which is 20% higher than the best baseline method (GPTDroid).
+BugHunter detected 121 bugs across 71 applications, achieving a recall rate of 64%, which is 20% higher than the best baseline method (GPTDroid).
 It achieved 53% activity coverage and 52% code coverage, comparable to the best baseline.
 
 #### Ablation Study (RQ2)
@@ -62,15 +62,15 @@ Removing the similar bug retrieval module and the enhanced path generation modul
 
 #### Practicality (RQ3)
 
-BugChaser detected 49 new crash bugs in 273 applications on Google Play, of which 33 have been fixed, 9 confirmed by developers, and 7 pending feedback.
+BugHunter detected 49 new crash bugs in 273 applications on Google Play, of which 33 have been fixed, 9 confirmed by developers, and 7 pending feedback.
 
 ## Quick Start
 
 Create your Python environment:
 
 ```
-conda create -n BugChaser python=3.10 -y
-conda activate BugChaser
+conda create -n BugHunter python=3.10 -y
+conda activate BugHunter
 ```
 
 Install required packages:
@@ -79,7 +79,7 @@ Install required packages:
 pip install requirements.txt
 ```
 
-To run BugChaser, you should:
+To run BugHunter, you should:
 
 1. Change your paths in `src/config.ini`
 2. Run `python main.py`
